@@ -35,7 +35,7 @@ Las funciones ofrecidas que permiten hacer esto son:
 
 El resultado de esta operación es un punto en el espacio. Este punto, junto con el centro óptico de la cámara, forman el rayo de retroproyección. Será en este rayo donde se encuentre el punto correspondiente (homólogo) en la otra cámara, el cual se buscará a través de la línea epipolar.
 
-## Calcular Línea Epipolar
+## Línea Epipolar
 Para realizar el emparejamiento entre los puntos de interés de ambas imágenes, se calcula la línea epipolar correspondiente a cada punto. La línea epipolar proporciona una restricción geométrica que limita la búsqueda del punto correspondiente en la otra imagen, lo que facilita el proceso de emparejamiento.
 
 La línea epipolar es la proyección del rayo de proyección desde un punto en una de las cámaras (la cámara izquierda en este caso) en la otra cámara (cámara derecha). Dado que proyectar una línea es difícil, para calcular la línea epipolar se hace uso del punto de interés 3D calculado anteriormente y del centro óptico de la cámara izquierda. Ya que para calcular una línea, todo lo que se necesita son 2 puntos. Además, el centro óptico de una cámara proyectado en la otra da como resultado un punto llamado epipolo, por el que pasa la línea epipolar.
@@ -81,8 +81,28 @@ Esta se basa en la concepción de que, además de que el punto homólogo se ha d
 
 De esta forma, en lugar de abarcar toda la franja epipolar como espacio de búsqueda, realizamos la intersección entre los puntos de interés de la imagen derecha y los píxeles que conforman la franja epipolar. Luego, creamos una vecindad alrededor de cada uno de estos píxeles resultantes de la intersección.
 
+Unión de la franja epipolar y de la imagen de bordes:
+
+[Unión de la franja epipolar y de la imagen de bordes](https://github.com/0xEileen/Vision_Robotica/blob/main/join.jpg)
+
+Máscara de la Intersección:
+
+![https://github.com/0xEileen/Vision_Robotica/blob/main/interseccion.jpg](Intersección)
+
 ## Matching
-Una vez calculadas las líneas epipolares, se procede al proceso de matching para encontrar los puntos homólogos en las imágenes estéreo. Esto implica buscar el punto más cercano a lo largo de la línea epipolar en la otra imagen. Se utilizan técnicas de comparación de características y algoritmos de búsqueda eficientes para realizar este emparejamiento de manera precisa y rápida.
+Una vez calculadas las líneas epipolares, se procede al proceso de matching para encontrar los puntos homólogos en las imágenes estéreo. Esto implica buscar el punto más cercano a lo largo de la línea epipolar en la otra imagen.
+
+Los pasos que se siguen para realizar la correspondencia son:
+
+1. **Definición de la región de la plantilla:** Se establece una región de interés alrededor del punto de interés en la imagen izquierda, utilizando un tamaño de plantilla especificado por el parámetro `block`. La plantilla tendrá un tamaño de 11x11.
+
+2. **Preprocesamiento de la plantilla y la intersección:** Se divide la plantilla y la máscara de intersección en los canales de matiz (H) y saturación (S) y se normalizan los valores de píxeles para ambos canales.
+
+3. **Búsqueda del punto homólogo:** Se utiliza la función propia para buscar el punto homólogo en la imagen derecha, teniendo en cuenta la línea epipolar y la vecindad alrededor de cada punto de intersección. Para esto, se itera sobre una serie de posibles puntos en la imagen derecha, calculando la diferencia entre el parche alrededor de cada punto y la plantilla de la imagen izquierda. El punto en la imagen derecha con la menor diferencia se considera el punto homólogo más cercano al punto de la imagen izquierda. Esta función utiliza la suma de las diferencias absolutas (SAD) como medida de similitud.
+
+4. **Retorno del punto homólogo:** Se devuelve el punto homólogo encontrado en la imagen derecha, desplazado por el tamaño del `block` para ajustar las coordenadas.
+
+[Puntos homólogos](https://github.com/0xEileen/Vision_Robotica/blob/main/matching.jpg)
 
 ## Nueva Retroproyección
 

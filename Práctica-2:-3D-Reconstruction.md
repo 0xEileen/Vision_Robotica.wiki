@@ -30,14 +30,56 @@ Además, también se convierten las imagenes BGR a formato HSV (Matiz, Saturaci�
 Una vez preprocesadas las imágenes, se procede a la etapa de retroproyección. En esta fase, utilizando el API ofrecido por la plataforma, se mapean los puntos de interés identificados (los bordes) en la imagen de la cámara izquierda a coordenadas ópticas y luego, al espacio tridimensional. Obteniendo, así un punto en 3D.
 
 Las funciones ofrecidas que permiten hacer esto son:
-- HAL.graficToOptical(point): Este método convierte un punto 2D en píxeles y coordenadas homogéneas (x, y, 1) a un punto 2D en el plano de la imagen también en coordenadas homogéneas.
-- HAL.backproject(pointInOpt): Obtiene un punto 2D en el plano de la imagen en coordenadas homogéneas y devuelve un punto 3D en coordenadas homogéneas (x, y, z, 1). El valor de Z siempre es 240 ya que no podemos recuperar el punto exacto al carecer de la información suficiente.
+- **HAL.graficToOptical(point)**: Este método convierte un punto 2D en píxeles y coordenadas homogéneas (x, y, 1) a un punto 2D en el plano de la imagen también en coordenadas homogéneas.
+- **HAL.backproject(pointInOpt)**: Obtiene un punto 2D en el plano de la imagen en coordenadas homogéneas y devuelve un punto 3D en coordenadas homogéneas (x, y, z, 1). El valor de Z siempre es 240 ya que no podemos recuperar el punto exacto al carecer de la información suficiente.
 
-El resultado de esta operación es un punto (no definido) en el espacio. Este punto, junto con el centro óptico de la cámara, unidos, forman el rayo de retroproyección. Será en este rayo donde se encuentre el punto correspondiente en la otra cámara, el cual se buscará a través de la línea epipolar.
+El resultado de esta operación es un punto en el espacio. Este punto, junto con el centro óptico de la cámara, forman el rayo de retroproyección. Será en este rayo donde se encuentre el punto correspondiente (homólogo) en la otra cámara, el cual se buscará a través de la línea epipolar.
 
 ## Calcular Línea Epipolar
-
 Para realizar el emparejamiento entre los puntos de interés de ambas imágenes, se calcula la línea epipolar correspondiente a cada punto. La línea epipolar proporciona una restricción geométrica que limita la búsqueda del punto correspondiente en la otra imagen, lo que facilita el proceso de emparejamiento.
+
+La línea epipolar es la proyección del rayo de proyección desde un punto en una de las cámaras (la cámara izquierda en este caso) en la otra cámara (cámara derecha). Dado que proyectar una línea es difícil, para calcular la línea epipolar se hace uso del punto de interés 3D calculado anteriormente y del centro óptico de la cámara izquierda. Ya que para calcular una línea, todo lo que se necesita son 2 puntos. Además, el centro óptico de una cámara proyectado en la otra da como resultado un punto llamado epipolo, por el que pasa la línea epipolar.
+
+### Proyección
+Para proyectar los puntos 3D en coordenadas del mundo en un píxel de la imagen derecha, se debe usar la operación de proyección.
+
+- **HAL.project()**: Convierte un punto 3D en coordenadas homogéneas del mundo (x, y, z, 1) en un punto del plano de la imagen. Devuelve un punto 2D en el plano de la imagen en coordenadas homogéneas (x, y, 1).
+
+- **HAL.opticalToGraphic()**: Este método pasa de un punto 2D en el plano de la imagen a un punto 2D en píxeles.
+
+
+Una vez los dos puntos están en coordenadas de píxeles, se obtiene la ecuación de la línea recta 2D, es decir, la ecuación de la línea epipolar.
+Para ello se hace uso de la ecuación de una recta:
+
+**y = m*x + b**
+
+Siendo las coordenadas de un punto (x1, y1) y las del otro (x2, y2), la pendiente se calcula como:
+
+**m = <sup>y2 - y1</sup>&frasl;<sub>x2 - x1</sub>**
+
+y la ordenada en el origen "b" se calcula utilizando uno de los puntos, por ejemplo (x1, y1):
+
+**b = y1 - m&times;x1**
+
+Obtenidos los parámetros m y b, se puede obtener la línea epipolar en la imagen de la cámara derecha.
+
+![Línea Epipolar](https://github.com/0xEileen/Vision_Robotica/blob/main/epipolar%20line.jpg)
+
+### Franja epipolar
+Ya tenemos la recta epipolar. Lo que se quiere ahora es obtener, en la imagen derecha, el mismo punto de interés (el homólogo) que se tiene en la izquierda.
+Se sabe que este punto ha de estar a lo largo de la recta epipolar, pues esta es la proyección del rayo de proyección calculado con el punto de interés.
+
+Sin embargo, debido a errores introducidos en el paso de calibración, los parámetros intrínsecos y extrínsecos pueden no ser perfectos, por lo que podría suceder que el punto buscado no esté a lo largo del epipolar sino unos pocos píxeles por encima o por debajo de esta línea.
+
+Para evitar estos problemas, se aplica un método que consiste en definir una anchura, de modo que en lugar de realizar la búsqueda sobre la línea epipolar, se llevará a cabo sobre una franja epipolar. Para ello, se localizan los puntos de intersección de la línea epipolar con los bordes de la imagen y se genera una máscara utilizando esta recta, a la cual se le asigna la anchura.
+
+![Máscara Epipolar](https://github.com/0xEileen/Vision_Robotica/blob/main/epipolar%20mask.jpg)
+
+### Intersección
+Para optimizar aún más el proceso de búsqueda y el tiempo de ejecución, se aplica otra restricción.
+Esta se basa en la concepción de que, además de que el punto homólogo se ha de hallar en la franja epipolar, este punto ha de ser considerado de interés por Canny, es decir, ha de ser un borde de la imagen de la derecha.
+
+De esta forma, en lugar de abarcar toda la franja epipolar como espacio de búsqueda, realizamos la intersección entre los puntos de interés de la imagen derecha y los píxeles que conforman la franja epipolar. Luego, creamos una vecindad alrededor de cada uno de estos píxeles resultantes de la intersección.
 
 ## Matching
 Una vez calculadas las líneas epipolares, se procede al proceso de matching para encontrar los puntos homólogos en las imágenes estéreo. Esto implica buscar el punto más cercano a lo largo de la línea epipolar en la otra imagen. Se utilizan técnicas de comparación de características y algoritmos de búsqueda eficientes para realizar este emparejamiento de manera precisa y rápida.
@@ -50,4 +92,17 @@ Con los puntos homólogos identificados en ambas imágenes, se realiza una nueva
 
 Finalmente, se lleva a cabo el proceso de triangulación para reconstruir la forma tridimensional del entorno a partir de los puntos estimados en las imágenes estéreo. Se utiliza la información de la posición relativa de las cámaras y la geometría epipolar para calcular las coordenadas tridimensionales de los puntos del entorno. El resultado es un modelo tridimensional que representa fielmente la estructura del entorno capturado por las cámaras.
 
-
+## Pruebas
+- Se trató de calcular la epipolar usando el rayo de proyección en vez de dos puntos.
+- Se trató de calcular la epipolar usando el punto de interés y un múltiplo.
+- Se trató de calcular la epipolar usando en centró óptico (y no el centro multiplicado por 2 como se hace finalmente).
+- Se trató de encontrar los homólogos recorriendo la epipolar sin ninguna otra restricción.
+- Se trató de encontrar los homólogos recorriendo una franja epipolar ampliada para añadir robustez a pequeños errores sin ninguna otra restricción.
+- Se trató de encontrar los homólogos recorriendo la franja epipolar sin ninguna otra restricción.
+- Se trató de encontrar los homólogos haciendo uso de imágenes BGR.
+- Se trató de encontrar los homólogos haciendo uso de imágenes HSV.
+- Se trató de encontrar los homólogos haciendo uso de la función cv.matchTemplate().
+- Se trató de encontrar los homólogos haciendo uso de diversas funciones propias.
+- Se trató de hacer la triangulación usando la fórmula left_ray + normal_vector - right_ray = t (distance).
+- Se trató de hacer la triangulación usando [la fórmula](https://math.stackexchange.com/questions/28503/how-to-find-intersection-of-two-lines-in-3d).
+- Se trató de hacer la triangulación suponiendo un [plano 2D](https://stackoverflow.com/a/20679579).

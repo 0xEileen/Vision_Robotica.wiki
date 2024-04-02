@@ -6,6 +6,7 @@
 - [Línea Epipolar](#línea-epipolar)
 - [Matching](#matching)
 - [Triangulación](#triangulación)
+- [Resultado](#resultado)
 
 ---
 
@@ -42,9 +43,9 @@ La línea epipolar es la proyección del rayo de proyección desde un punto en u
 ### Proyección
 Para proyectar los puntos 3D en coordenadas del mundo en un píxel de la imagen derecha, se debe usar la operación de proyección.
 
-- **HAL.project()**: Convierte un punto 3D en coordenadas homogéneas del mundo (x, y, z, 1) en un punto del plano de la imagen. Devuelve un punto 2D en el plano de la imagen en coordenadas homogéneas (x, y, 1).
+- **HAL.project('left', point3d)**: Convierte un punto 3D en coordenadas homogéneas del mundo (x, y, z, 1) en un punto del plano de la imagen. Devuelve un punto 2D en el plano de la imagen en coordenadas homogéneas (x, y, 1).
 
-- **HAL.opticalToGraphic()**: Este método pasa de un punto 2D en el plano de la imagen a un punto 2D en píxeles.
+- **HAL.opticalToGrafic('left', point2d)**: Este método pasa de un punto 2D en el plano de la imagen a un punto 2D en píxeles.
 
 
 Una vez los dos puntos están en coordenadas de píxeles, se obtiene la ecuación de la línea recta 2D, es decir, la ecuación de la línea epipolar.
@@ -117,10 +118,16 @@ Se resuelve el sistema  `Ax = t` o `(left_ray + normal_vector - right_ray)x = t 
 Donde:
 - **A**: matriz compuesta de los vectores directores de los rayos de proyección y su normal. La normal se obtiene haciendo uso de la función _np.cross()_ de la librería Numpy. Es deicr, se puede calcular la normal como el producto vectorial de ambos rayos.
 - **t**: distancia entre los centros ópticos de las cámaras.
-- **x **: solución al sistema.
+- **x**: solución al sistema.
 
 Al resolver el sistema usando la función _np.linalg.lstsq()_, se obtiene un valor b. Este indica la distancia entre los rayos, por lo que se usa como valor umbral para filtrar soluciones incorrectas. Si el valor de b es excesivamente grande, se considera que el emparejamiento no tiene sentido geométrico y el punto se descarta.
 
+##Resultado
+Para determinar el valor del píxel, se obtiene el color de ese punto específico en la imagen original, es decir, la imagen izquierda.
+Y se transforman los puntos 3D obtenidos con la función API:
+- **HAL.project3DScene(point3d)**: Para transformar el espacio de puntos 3D después de la triangulación al visualizador de puntos 3D.
+
+El vídeo de la reconstrucción se puede encontrar aquí.
 
 ## Pruebas
 - Se trató de calcular la epipolar usando el rayo de proyección en vez de dos puntos.

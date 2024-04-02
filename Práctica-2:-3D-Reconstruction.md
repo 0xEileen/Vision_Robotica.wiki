@@ -105,8 +105,21 @@ Los pasos que se siguen para realizar la correspondencia son:
 ![](https://github.com/0xEileen/Vision_Robotica/blob/main/matching.jpg)
 
 ## Triangulación
-Finalmente, se lleva a cabo el proceso de triangulación para reconstruir la forma tridimensional del entorno a partir de los puntos estimados en las imágenes estéreo. Se utiliza la información de la posición relativa de las cámaras y la geometría epipolar para calcular las coordenadas tridimensionales de los puntos del entorno.
+Finalmente, se lleva a cabo el proceso de triangulación para reconstruir la forma tridimensional del entorno a partir de los puntos estimados en las imágenes estéreo.
 
+Para obtener la posición tridimensional del píxel en la escena, se calculan los rayos de retroproyección del punto de interés de la imagen izquierda y su homólogo en la imagen derecha.
+
+Sin embargo, debido al sesgo que se ha acumulado durante el proceso, es probable que las dos rectas no se crucen exactamente en un solo punto. Por lo tanto, el problema se convierte en la resolución de un sistema de mínimos cuadrados.
+
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/triangulacion.png)
+
+Se resuelve el sistema  `Ax = t` o `(left_ray + normal_vector - right_ray)x = t (distance)`.
+Donde:
+- **A**: matriz compuesta de los vectores directores de los rayos de proyección y su normal. La normal se obtiene haciendo uso de la función _np.cross()_ de la librería Numpy. Es deicr, se puede calcular la normal como el producto vectorial de ambos rayos.
+- **t**: distancia entre los centros ópticos de las cámaras.
+- **x **: solución al sistema.
+
+Al resolver el sistema usando la función _np.linalg.lstsq()_, se obtiene un valor b. Este indica la distancia entre los rayos, por lo que se usa como valor umbral para filtrar soluciones incorrectas. Si el valor de b es excesivamente grande, se considera que el emparejamiento no tiene sentido geométrico y el punto se descarta.
 
 
 ## Pruebas

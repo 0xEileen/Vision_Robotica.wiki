@@ -122,7 +122,8 @@ Donde:
 
 Al resolver el sistema usando la función _np.linalg.lstsq()_, se obtiene un valor b. Este indica la distancia entre los rayos, por lo que se usa como valor umbral para filtrar soluciones incorrectas. Si el valor de b es excesivamente grande, se considera que el emparejamiento no tiene sentido geométrico y el punto se descarta.
 
-##Resultado
+## Resultado
+
 Para determinar el valor del píxel, se obtiene el color de ese punto específico en la imagen original, es decir, la imagen izquierda.
 Y se transforman los puntos 3D obtenidos con la función API:
 - **HAL.project3DScene(point3d)**: Para transformar el espacio de puntos 3D después de la triangulación al visualizador de puntos 3D.

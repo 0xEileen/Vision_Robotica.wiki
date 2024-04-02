@@ -5,7 +5,6 @@
 - [Retroproyección](#retroproyección)
 - [Línea Epipolar](#línea-epipolar)
 - [Matching](#matching)
-- [Nueva retroproyección](#nueva-retroproyección)
 - [Triangulación](#triangulación)
 
 ---
@@ -83,11 +82,11 @@ De esta forma, en lugar de abarcar toda la franja epipolar como espacio de búsq
 
 Unión de la franja epipolar y de la imagen de bordes:
 
-[Unión de la franja epipolar y de la imagen de bordes](https://github.com/0xEileen/Vision_Robotica/blob/main/join.jpg)
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/join.jpg)
 
 Máscara de la Intersección:
 
-![https://github.com/0xEileen/Vision_Robotica/blob/main/interseccion.jpg](Intersección)
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/interseccion.jpg)
 
 ## Matching
 Una vez calculadas las líneas epipolares, se procede al proceso de matching para encontrar los puntos homólogos en las imágenes estéreo. Esto implica buscar el punto más cercano a lo largo de la línea epipolar en la otra imagen.
@@ -95,6 +94,7 @@ Una vez calculadas las líneas epipolares, se procede al proceso de matching par
 Los pasos que se siguen para realizar la correspondencia son:
 
 1. **Definición de la región de la plantilla:** Se establece una región de interés alrededor del punto de interés en la imagen izquierda, utilizando un tamaño de plantilla especificado por el parámetro `block`. La plantilla tendrá un tamaño de 11x11.
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/template.jpg)
 
 2. **Preprocesamiento de la plantilla y la intersección:** Se divide la plantilla y la máscara de intersección en los canales de matiz (H) y saturación (S) y se normalizan los valores de píxeles para ambos canales.
 
@@ -102,15 +102,12 @@ Los pasos que se siguen para realizar la correspondencia son:
 
 4. **Retorno del punto homólogo:** Se devuelve el punto homólogo encontrado en la imagen derecha, desplazado por el tamaño del `block` para ajustar las coordenadas.
 
-[Puntos homólogos](https://github.com/0xEileen/Vision_Robotica/blob/main/matching.jpg)
-
-## Nueva Retroproyección
-
-Con los puntos homólogos identificados en ambas imágenes, se realiza una nueva retroproyección para refinar la estimación tridimensional de los puntos del entorno. Se utiliza la información de correspondencia entre los puntos de las imágenes estéreo para mejorar la precisión y la robustez del modelo tridimensional generado.
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/matching.jpg)
 
 ## Triangulación
+Finalmente, se lleva a cabo el proceso de triangulación para reconstruir la forma tridimensional del entorno a partir de los puntos estimados en las imágenes estéreo. Se utiliza la información de la posición relativa de las cámaras y la geometría epipolar para calcular las coordenadas tridimensionales de los puntos del entorno.
 
-Finalmente, se lleva a cabo el proceso de triangulación para reconstruir la forma tridimensional del entorno a partir de los puntos estimados en las imágenes estéreo. Se utiliza la información de la posición relativa de las cámaras y la geometría epipolar para calcular las coordenadas tridimensionales de los puntos del entorno. El resultado es un modelo tridimensional que representa fielmente la estructura del entorno capturado por las cámaras.
+
 
 ## Pruebas
 - Se trató de calcular la epipolar usando el rayo de proyección en vez de dos puntos.

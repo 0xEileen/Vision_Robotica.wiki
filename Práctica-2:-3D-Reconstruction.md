@@ -19,11 +19,11 @@ Una vez tomadas las imágenes de cada una de las cámaras haciendo uso de la fun
 A partir de estas imágenes obtendremos los puntos característicos usando la función cv2.Canny() de openCV. Canny nos devolverá los bordes de la imagen.
 La imagen resultante es la siguiente:
 
-![Imagen de bordes](https://github.com/0xEileen/Vision_Robotica/blob/main/bordes.jpg)
+![Imagen de bordes](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/bordes.jpg)
 
 Además, también se convierten las imagenes BGR a formato HSV (Matiz, Saturación, Valor) para ser usadas en la búsqueda del punto homólogo posteriormente.
 
-![Imagenes izquierda y derecha en HSV](https://github.com/0xEileen/Vision_Robotica/blob/main/hsv.jpg)
+![Imagenes izquierda y derecha en HSV](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/hsv.jpg)
 
 
 ## Retroproyección
@@ -63,7 +63,7 @@ y la ordenada en el origen "b" se calcula utilizando uno de los puntos, por ejem
 
 Obtenidos los parámetros m y b, se puede obtener la línea epipolar en la imagen de la cámara derecha.
 
-![Línea Epipolar](https://github.com/0xEileen/Vision_Robotica/blob/main/epipolar%20line.jpg)
+![Línea Epipolar](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/epipolar%20line.jpg)
 
 ### Franja epipolar
 Ya tenemos la recta epipolar. Lo que se quiere ahora es obtener, en la imagen derecha, el mismo punto de interés (el homólogo) que se tiene en la izquierda.
@@ -73,7 +73,7 @@ Sin embargo, debido a errores introducidos en el paso de calibración, los pará
 
 Para evitar estos problemas, se aplica un método que consiste en definir una anchura, de modo que en lugar de realizar la búsqueda sobre la línea epipolar, se llevará a cabo sobre una franja epipolar. Para ello, se localizan los puntos de intersección de la línea epipolar con los bordes de la imagen y se genera una máscara utilizando esta recta, a la cual se le asigna la anchura.
 
-![Máscara Epipolar](https://github.com/0xEileen/Vision_Robotica/blob/main/epipolar%20mask.jpg)
+![Máscara Epipolar](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/epipolar%20mask.jpg)
 
 ### Intersección
 Para optimizar aún más el proceso de búsqueda y el tiempo de ejecución, se aplica otra restricción.
@@ -83,11 +83,11 @@ De esta forma, en lugar de abarcar toda la franja epipolar como espacio de búsq
 
 Unión de la franja epipolar y de la imagen de bordes:
 
-![](https://github.com/0xEileen/Vision_Robotica/blob/main/join.jpg)
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/join.jpg)
 
 Máscara de la Intersección:
 
-![](https://github.com/0xEileen/Vision_Robotica/blob/main/interseccion.jpg)
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/interseccion.jpg)
 
 ## Matching
 Una vez calculadas las líneas epipolares, se procede al proceso de matching para encontrar los puntos homólogos en las imágenes estéreo. Esto implica buscar el punto más cercano a lo largo de la línea epipolar en la otra imagen.
@@ -95,7 +95,7 @@ Una vez calculadas las líneas epipolares, se procede al proceso de matching par
 Los pasos que se siguen para realizar la correspondencia son:
 
 1. **Definición de la región de la plantilla:** Se establece una región de interés alrededor del punto de interés en la imagen izquierda, utilizando un tamaño de plantilla especificado por el parámetro `block`. La plantilla tendrá un tamaño de 11x11.
-![](https://github.com/0xEileen/Vision_Robotica/blob/main/template.jpg)
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/template.jpg)
 
 2. **Preprocesamiento de la plantilla y la intersección:** Se divide la plantilla y la máscara de intersección en los canales de matiz (H) y saturación (S) y se normalizan los valores de píxeles para ambos canales.
 
@@ -103,7 +103,7 @@ Los pasos que se siguen para realizar la correspondencia son:
 
 4. **Retorno del punto homólogo:** Se devuelve el punto homólogo encontrado en la imagen derecha, desplazado por el tamaño del `block` para ajustar las coordenadas.
 
-![](https://github.com/0xEileen/Vision_Robotica/blob/main/matching.jpg)
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/matching.jpg)
 
 ## Triangulación
 Finalmente, se lleva a cabo el proceso de triangulación para reconstruir la forma tridimensional del entorno a partir de los puntos estimados en las imágenes estéreo.
@@ -112,7 +112,7 @@ Para obtener la posición tridimensional del píxel en la escena, se calculan lo
 
 Sin embargo, debido al sesgo que se ha acumulado durante el proceso, es probable que las dos rectas no se crucen exactamente en un solo punto. Por lo tanto, el problema se convierte en la resolución de un sistema de mínimos cuadrados.
 
-![](https://github.com/0xEileen/Vision_Robotica/blob/main/triangulacion.png)
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/triangulacion.png)
 
 Se resuelve el sistema  `Ax = t` o `(left_ray + normal_vector - right_ray)x = t (distance)`.
 Donde:

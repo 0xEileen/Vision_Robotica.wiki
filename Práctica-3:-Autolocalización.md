@@ -3,6 +3,8 @@
 - [Introducción](#introducción)
 - [Calibración](#Calibración)
 - [Detección de AprilTags](#Detección)
+- [Problema PnP](#Problema-PnP)
+- [Ejecución](#Ejecución)
 
 ---
 
@@ -33,6 +35,53 @@ El proceso de calibración implica los siguientes pasos:
 
 5. **Optimización de la nueva matriz de cámara:** Se obtiene una nueva matriz de cámara optimizada y una región de interés utilizando `cv2.getOptimalNewCameraMatrix()`.
 
-Finalmente, se obtienen los parámetros de calibración, como la nueva matriz de la cámara (`K`), los coeficientes de distorsión (`dist_coeffs`) y el error de reproyección RMS. Estos parámetros se utilizan posteriormente para corregir la distorsión en las imágenes capturadas por la cámara.
+Finalmente, se obtienen los parámetros de calibración, como la nueva matriz de la cámara (`K`), los coeficientes de distorsión y el error de reproyección RMS. Estos parámetros se utilizan posteriormente para corregir la distorsión en las imágenes capturadas por la cámara.
 
-## Detección de AprilTags <a=Detección>
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/Corners.png)
+
+## Detección de AprilTags <a name="Detección"></a>
+Para detectar etiquetas AprilTag se ha utilizado la librería `robotpy_apriltag`. 
+
+Primero, se inicializan el detector y el estimador de AprilTag utilizando las funciones `AprilTagDetector()` y `AprilTagPoseEstimator()`. 
+
+Luego, se utiliza la función `detect(gray)` para detectar las etiquetas AprilTag en una imagen en escala de grises. 
+
+Posteriormente, se procesan las etiquetas detectadas utilizando la función `process_apriltag(estimator, tag)`, que calcula su ID, pose, centro y esquinas. Este proceso se repite para cada etiqueta detectada en la imagen. 
+
+Finalmente, se dibujan las etiquetas detectadas en la imagen original.
+
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/TagDetection.png)
+
+## Problema PnP
+El problema PnP (Perspective-n-Point or Pose from N Points) se resuelve utilizando la función `cv2.solvePnP`. Esta función calcula la pose tridimensional de un objeto a partir de un conjunto de puntos 2D en una imagen y sus correspondientes puntos 3D en el mundo real. 
+
+Primero, se definen los puntos 3D del objeto en el mundo real y se extraen los puntos 2D correspondientes de la imagen capturada por la cámara. Estos puntos se pasan como entrada a la función `cv2.solvePnP`, junto con la matriz de la cámara, los coeficientes de distorsión y otros parámetros opcionales.
+
+La función `cv2.solvePnP` utiliza un algoritmo iterativo para calcular la orientación y la posición del objeto en el espacio tridimensional. Devuelve un valor booleano que indica si se pudo encontrar la solución y, de ser así, los vectores de rotación (`rvec`) y traslación (`tvec`) que describen la orientación y la posición del objeto en relación con la cámara, respectivamente.
+
+Estos vectores de rotación y traslación se pueden utilizar posteriormente para dibujar ejes de coordenadas en la imagen y visualizar la posición del objeto en el espacio tridimensional.
+
+
+
+
+
+A partir de los vectores de rotación (`rvec`) y traslación (`tvec`) se obtiene el centro óptico de la cámara en el escenario:
+```
+C = - R.T @ t
+```
+
+## Ejecución
+La comunicación con la cámara del móvil se ha hecho a través de una aplicación llamada _Droidcam_. 
+Esta proporciona una url (dirección ip + puerto) que se ha de pasar al programa siguiendo el comando:
+```
+python path/to/autolocalizacion.py --url <http://IP:port/video>
+```
+Para salir del programa usamos las teclas Esc o 'q'.
+
+La tecla 'c' (capture) se usa para tomar fotos.
+
+- Para la etapa de calibración, será necesario tomar al menos 8 fotos de la plantilla de calibración presionando la tecla 'c'.
+- Una vez obtenidos los parámetros de calibrado, ya se pueden mostrar las balizas al algoritmo para su reconocimiento.
+- Se mostrará por pantalla un gráfico 3D con la posición de la cámara en todo momento.
+
+![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/Figure_4.png)

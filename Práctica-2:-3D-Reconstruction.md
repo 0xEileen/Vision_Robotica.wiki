@@ -75,7 +75,7 @@ Para evitar estos problemas, se aplica un método que consiste en definir una an
 
 ![Máscara Epipolar](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/epipolar%20mask.jpg)
 
-### Intersección
+### Restricción atentiva
 Para optimizar aún más el proceso de búsqueda y el tiempo de ejecución, se aplica otra restricción.
 Esta se basa en la concepción de que, además de que el punto homólogo se ha de hallar en la franja epipolar, este punto ha de ser considerado de interés por Canny, es decir, ha de ser un borde de la imagen de la derecha.
 

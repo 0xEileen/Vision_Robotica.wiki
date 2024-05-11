@@ -29,11 +29,15 @@ El preprocesamiento de la imagen capturada por el coche consta de los siguientes
 
 A partir de una vista en formato RGB, se realiza un cambio de formato a HSV para aumentar la robustez frente a cambios de iluminación. En dicho formato, los cambios o variaciones de luminosidad suave no se aprecian sobre la imagen.
 
+![HSV](https://github.com/0xEileen/Vision_Robotica/assets/91894754/bfc92695-e373-4c0d-acda-db6c57eacca5)
+
 ### Detección de la línea roja
 
 Para detectar la línea roja, se implementa un proceso que consta de los siguientes pasos:
 1. Conversión de la imagen a HSV.
 2. Filtrado del color rojo de la imagen para generar una máscara binaria que resalte la línea buscada.
+
+![contorno](https://github.com/0xEileen/Vision_Robotica/assets/91894754/0642e46e-ccd4-4c27-8636-79b7f2794925)
 
 ### Detección de píxeles blancos
 

@@ -45,6 +45,8 @@ Para obtener el centroide, se realiza el siguiente proceso:
 1. Recorte de la mitad inferior de la imagen binaria para descartar información y obtener un centroide más alejado.
 2. Búsqueda del contorno de mayor área en la máscara resultante, identificando así el contorno que delinea con mayor precisión la línea roja deseada.
 
+![Centroide](https://github.com/0xEileen/Vision_Robotica/assets/91894754/f39f8a9c-a8be-492f-85ce-d4163c2218dd)
+
 ## Cálculo del error
 - **Primera versión**:
 El error se calcula encontrando los píxeles blancos en el rango de filas específicado anteriormente. Para cada fila en este rango, se calcula el índice medio. Luego, se calcula la diferencia entre este índice medio y el índice central de la imagen (320 al ser el tamaño de la imagen de 640). Si no se encuentran píxeles blancos en una fila, es decir, no se encuentra la línea roja, se asume un valor de error de 320, que es el error máximo. Finalmente, se calcula el promedio de todos estos errores para obtener el error medio.
@@ -87,6 +89,8 @@ Para la definición de los controladores PD, se siguió el enfoque de los apunte
 En esta primera versión se llevó a cabo la implementación de un controlador PD para la regulación de la velocidad angular, manteniendo una velocidad lineal baja y constante (de 1) durante todo el recorrido. Tras múltiples ajustes a las variables \( K_p \) y \( K_d \), se consiguió completar el circuito con mucha estabilidad, pero en un tiempo muy amplio. Este primer acercamiento a la solución es prometedor pero no óptimo.
 
 Para mejorar esto, se trató de modular la variable \( v \) a través de un nuevo controlador PD, sin embargo, tras varios intentos en el ajuste de sus constantes, no se logró completar el circuito de manera óptima. Para este segundo PD no basta solo con usar la fórmula básica, revisando la memoria de [Hugogp](https://github.com/Hugogp/blog_robotica_MUVA/wiki/P1-%E2%80%90-Follow-Line), se encuentra la función \( v = \text{max}(1 / (PD + \epsilon), 1) \), que permite resolver el problema contemplando adicionalmente una velocidad mínima de 1 y la suma de un epsilon para estabilizar el cálculo y evitar el 0.
+
+Por último, también se agrega una secuencia de control para controlar el caso de pérdida de la línea. Si no se encuentra la línea en la imagen, el coche deja de avanzar y comienza a dar vueltas hasta encontrarla.
 
 ## Conclusiones
 Un aumento en los valores de \( K_p \) en el controlador de velocidad angular resulta en giros más pronunciados y, por lo tanto, una mayor oscilación, ya que \( \omega \) aumenta. Por otro lado, valores demasiado bajos pueden hacer que el robot se desvíe fácilmente de la trayectoria esperada durante las curvas. En cuanto a \( K_d \), también genera valores más altos en esta variable.

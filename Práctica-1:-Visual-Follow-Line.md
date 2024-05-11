@@ -36,6 +36,7 @@ A partir de una vista en formato RGB, se realiza un cambio de formato a HSV para
 Para detectar la línea roja, se implementa un proceso que consta de los siguientes pasos:
 1. Conversión de la imagen a HSV.
 2. Filtrado del color rojo de la imagen para generar una máscara binaria que resalte la línea buscada.
+3. Recorte de la imagen para quitar el cielo.
 
 ![contorno](https://github.com/0xEileen/Vision_Robotica/assets/91894754/0642e46e-ccd4-4c27-8636-79b7f2794925)
 

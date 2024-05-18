@@ -104,4 +104,8 @@ La idea básica es que \( v \) y \( \omega \) están inversamente relacionados. 
 
 ## Resultados
 
-Los resultados obtenidos muestran un recorrido suave del Fórmula 1, sin oscilaciones bruscas y un tiempo de recorrido dentro de los límites establecidos.
+Los resultados obtenidos se muestran en los siguientes vídeos:
+- [Simple](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/EUW_gj1CaWpHpa0x9xZUWNMBhg9IEKjjPyYqazL-nkldRA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qYgt5z)
+- [Montmelo](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/EQhZrHrE-TZLpj3R-y5sQL0BnPEWOB__apSFfV4PXDLxHQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=cDzO73)
+
+No ha sido posible obtener un vídeo de los demás circuitos debido a problemas de rendimiento; los recursos no eran suficientes y resultaban excesivamente grandes.

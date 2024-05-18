@@ -91,16 +91,16 @@ Para la definición de los controladores PD, se siguió el enfoque de los apunte
 
 ![309500854-f5182c3b-5da1-41ac-b335-e7ede9c2ffaf](https://github.com/0xEileen/Vision_Robotica/assets/91894754/197e9a23-6000-424a-9368-c827a3aaea6c)
 
-En esta primera versión se llevó a cabo la implementación de un controlador PD para la regulación de la velocidad angular, manteniendo una velocidad lineal baja y constante (de 1) durante todo el recorrido. Tras múltiples ajustes a las variables \( K_p \) y \( K_d \), se consiguió completar el circuito con mucha estabilidad, pero en un tiempo muy amplio. Este primer acercamiento a la solución es prometedor pero no óptimo.
+En esta primera versión se llevó a cabo la implementación de un controlador PD para la regulación de la velocidad angular, manteniendo una velocidad lineal baja y constante (de 1) durante todo el recorrido. Tras múltiples ajustes a las variables $K_p$ y $K_d$, se consiguió completar el circuito con mucha estabilidad, pero en un tiempo muy amplio. Este primer acercamiento a la solución es prometedor pero no óptimo.
 
-Para mejorar esto, se trató de modular la variable \( v \) a través de un nuevo controlador PD, sin embargo, tras varios intentos en el ajuste de sus constantes, no se logró completar el circuito de manera óptima. Para este segundo PD no basta solo con usar la fórmula básica, revisando la memoria de [Hugogp](https://github.com/Hugogp/blog_robotica_MUVA/wiki/P1-%E2%80%90-Follow-Line), se encuentra la función \( v = \text{max}(1 / (PD + \epsilon), 1) \), que permite resolver el problema contemplando adicionalmente una velocidad mínima de 1 y la suma de un epsilon para estabilizar el cálculo y evitar el 0.
+Para mejorar esto, se trató de modular la variable $v$ a través de un nuevo controlador PD, sin embargo, tras varios intentos en el ajuste de sus constantes, no se logró completar el circuito de manera óptima. Para este segundo PD no basta solo con usar la fórmula básica, revisando la memoria de [Hugogp](https://github.com/Hugogp/blog_robotica_MUVA/wiki/P1-%E2%80%90-Follow-Line), se encuentra la función $v = \text{max}\left(\frac{1}{PD + \epsilon}, 1\right)$, que permite resolver el problema contemplando adicionalmente una velocidad mínima de 1 y la suma de un epsilon para estabilizar el cálculo y evitar el 0.
 
 Por último, también se agrega una secuencia de control para controlar el caso de pérdida de la línea. Si no se encuentra la línea en la imagen, el coche deja de avanzar y comienza a dar vueltas hasta encontrarla.
 
 ## Conclusiones
-Un aumento en los valores de \( K_p \) en el controlador de velocidad angular resulta en giros más pronunciados y, por lo tanto, una mayor oscilación, ya que \( \omega \) aumenta. Por otro lado, valores demasiado bajos pueden hacer que el robot se desvíe fácilmente de la trayectoria esperada durante las curvas. En cuanto a \( K_d \), también genera valores más altos en esta variable.
+Un aumento en los valores de $K_p$ en el controlador de velocidad angular resulta en giros más pronunciados y, por lo tanto, una mayor oscilación, ya que $\omega$ aumenta. Por otro lado, valores demasiado bajos pueden hacer que el robot se desvíe fácilmente de la trayectoria esperada durante las curvas. En cuanto a $K_d$, también genera valores más altos en esta variable.
 
-La idea básica es que \( v \) y \( \omega \) están inversamente relacionados. Velocidades angulares altas implican una mayor desviación de la trayectoria en curva, lo cual requiere velocidades lineales más bajas para evitar que el coche se salga del camino esperado. Por otro lado, velocidades lineales más altas conducirán a una trayectoria más recta, sin necesidad de hacer giros bruscos.
+La idea básica es que $v$ y  $\omega$ están inversamente relacionados. Velocidades angulares altas implican una mayor desviación de la trayectoria en curva, lo cual requiere velocidades lineales más bajas para evitar que el coche se salga del camino esperado. Por otro lado, velocidades lineales más altas conducirán a una trayectoria más recta, sin necesidad de hacer giros bruscos.
 
 ## Resultados
 

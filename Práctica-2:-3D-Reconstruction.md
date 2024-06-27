@@ -164,6 +164,9 @@ Los pasos que se siguen para realizar la correspondencia son:
 
 ![](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/matching.jpg)
 
+## Matching V2 (extraordinaria)
+
+
 ## Triangulación
 Finalmente, se lleva a cabo el proceso de triangulación para reconstruir la forma tridimensional del entorno a partir de los puntos estimados en las imágenes estéreo.
 
@@ -181,13 +184,13 @@ Donde:
 
 Al resolver el sistema usando la función _np.linalg.lstsq()_, se obtiene un valor b. Este indica la distancia entre los rayos, por lo que se usa como valor umbral para filtrar soluciones incorrectas. Si el valor de b es excesivamente grande, se considera que el emparejamiento no tiene sentido geométrico y el punto se descarta.
 
-## Resultado
+## Resultado V2 (extraordinaria)
 
 Para determinar el valor del píxel, se obtiene el color de ese punto específico en la imagen original, es decir, la imagen izquierda.
 Y se transforman los puntos 3D obtenidos con la función API:
 - **HAL.project3DScene(point3d)**: Para transformar el espacio de puntos 3D después de la triangulación al visualizador de puntos 3D.
 
-El vídeo de la reconstrucción se puede encontrar [aquí](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/EdMvF1o8pqJDjL1t5VM1FxABrNCpf5EkCZdH7TeqCJmLig?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=jh5wgz).
+El vídeo de la reconstrucción se puede encontrar [aquí](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/EcgrUt_Jqs5JgCfEUvks_DEBBaMqjiX6m1lrmxr7jkR1zA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=dQyxQm).
 
 ## Pruebas
 - Se trató de calcular la epipolar usando el rayo de proyección en vez de dos puntos.

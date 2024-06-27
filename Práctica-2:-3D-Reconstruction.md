@@ -47,6 +47,7 @@ Para proyectar los puntos 3D en coordenadas del mundo en un píxel de la imagen 
 
 - **HAL.opticalToGrafic('left', point2d)**: Este método pasa de un punto 2D en el plano de la imagen a un punto 2D en píxeles.
 
+### Cálculo de la Línea Epipolar
 
 Una vez los dos puntos están en coordenadas de píxeles, se obtiene la ecuación de la línea recta 2D, es decir, la ecuación de la línea epipolar.
 Para ello se hace uso de la ecuación de una recta:
@@ -64,6 +65,20 @@ y la ordenada en el origen "b" se calcula utilizando uno de los puntos, por ejem
 Obtenidos los parámetros m y b, se puede obtener la línea epipolar en la imagen de la cámara derecha.
 
 ![Línea Epipolar](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/epipolar%20line.jpg)
+
+### Cálculo de la Línea Epipolar v2 (extraordinaria)
+
+1. **Cálculo del Vector de la Línea Epipolar:**
+   - Se obtienen dos puntos 2D en la imagen derecha.
+   - Se calcula el vector director de la línea epipolar como: `epipolar_vector = point2D_2 - point2D`.
+
+2. **Ecuación de la Línea Epipolar:**
+   - Para encontrar cualquier punto en la línea epipolar en la imagen derecha, se usa la ecuación de la recta en su forma paramétrica: $$y = mx + b$$
+   - La pendiente `m` de la línea epipolar se calcula como la relación entre las componentes y y x del vector de la línea epipolar: $$m = \frac{vector[1]}{vector[0]}$$
+   - El término `b` se obtiene al reordenar la ecuación de la recta para que pase por el punto inicial de la línea: $$b = point[1] - m \cdot point[0]$$
+   - Por lo tanto, la ecuación completa para cualquier coordenada y en la línea epipolar dada una coordenada x es: $$y = \left(\frac{vector[1]}{vector[0]}\right) \cdot (x - point[0]) + point[1]$$
+
+Esta fórmula permite calcular el valor de y en la línea epipolar para cualquier valor de x, proporcionando la posición precisa en la imagen donde se debe buscar el punto correspondiente en la imagen derecha.
 
 ### Franja epipolar
 Ya tenemos la recta epipolar. Lo que se quiere ahora es obtener, en la imagen derecha, el mismo punto de interés (el homólogo) que se tiene en la izquierda.

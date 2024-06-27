@@ -78,6 +78,8 @@ Obtenidos los parámetros m y b, se puede obtener la línea epipolar en la image
    - El término `b` se obtiene al reordenar la ecuación de la recta para que pase por el punto inicial de la línea: $$b = point[1] - m \cdot point[0]$$
    - Por lo tanto, la ecuación completa para cualquier coordenada y en la línea epipolar dada una coordenada x es: $$y = \left(\frac{vector[1]}{vector[0]}\right) \cdot (x - point[0]) + point[1]$$
 
+![epipolar_line](https://github.com/0xEileen/Vision_Robotica/assets/91894754/37003ed4-a5da-4839-89ac-a10c609217b5)
+
 Esta fórmula permite calcular el valor de y en la línea epipolar para cualquier valor de x, proporcionando la posición precisa en la imagen donde se debe buscar el punto correspondiente en la imagen derecha.
 
 ### Franja epipolar
@@ -89,6 +91,25 @@ Sin embargo, debido a errores introducidos en el paso de calibración, los pará
 Para evitar estos problemas, se aplica un método que consiste en definir una anchura, de modo que en lugar de realizar la búsqueda sobre la línea epipolar, se llevará a cabo sobre una franja epipolar. Para ello, se localizan los puntos de intersección de la línea epipolar con los bordes de la imagen y se genera una máscara utilizando esta recta, a la cual se le asigna la anchura.
 
 ![Máscara Epipolar](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/epipolar%20mask.jpg)
+
+### Franja epipolar V2 (extraordinaria)
+La franja epipolar es una región en la imagen derecha donde se busca el punto correspondiente a un punto dado en la imagen izquierda. La franja epipolar se basa en la geometría epipolar y facilita la búsqueda al reducir el área donde se debe buscar el punto correspondiente. A continuación, se explica cómo se obtiene esta franja.
+
+1. **Puntos Extremos de la Línea Epipolar:**
+   - Se calcula la coordenada y de la línea epipolar para los extremos izquierdo (`x = 0`) y derecho (`x = ancho de la imagen`) de la imagen.
+   - La función que se utiliza para calcular estas coordenadas y se basa en la ecuación de la línea epipolar explicada anteriormente.
+
+2. **Generación de la Máscara:**
+   - Se crea una máscara del mismo tamaño que la imagen derecha, inicializada a ceros.
+   - Se dibuja una línea en la máscara desde el punto mínimo hasta el punto máximo con un grosor definido por el tamaño del bloque (`block`).
+
+3. **Aplicación de la Máscara:**
+   - La máscara creada se multiplica por la imagen derecha, lo que resulta en una imagen donde solo la franja epipolar tiene valores no nulos.
+
+En el siguientente vídeo se muestan las franjas epipolares obtenidas:
+
+https://github.com/0xEileen/Vision_Robotica/assets/91894754/81c573bb-af8a-4fc7-955d-53f81201099e
+
 
 ### Restricción atentiva
 Para optimizar aún más el proceso de búsqueda y el tiempo de ejecución, se aplica otra restricción.
@@ -103,6 +124,29 @@ Unión de la franja epipolar y de la imagen de bordes:
 Máscara de la Intersección:
 
 ![](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/interseccion.jpg)
+
+
+### Restricción atentiva V2 (extraordinaria)
+1. **Dibujo de la Línea Epipolar en la Imagen HSV:**
+   - Se dibuja una línea epipolar en una imagen en formato HSV.
+   - Esta línea conecta el punto mínimo y el punto máximo de la franja epipolar.
+
+2. **Normalización de la Imagen de Bordes:**
+   - La imagen de bordes se normaliza dividiendo por 255 para escalar los valores entre 0 y 1.
+   - Luego, se combina esta imagen normalizada con la imagen en HSV, replicando la imagen de bordes a tres canales para que coincida con la estructura de la imagen HSV.
+
+3. **Combinación de la Línea Epipolar y la Imagen de Bordes:**
+   - Se multiplica la línea epipolar por la imagen de Bordes normalizada para identificar los píxeles que coinciden en ambas.
+   - Se obtienen las coordenadas de los píxeles donde la combinación resulta en un valor de 1, es decir, blanco, lo que indica que ambos contienen la línea epipolar y son relevantes en la imagen de Bordes.
+
+4. **Creación de la Máscara de Restricción:**
+   - Se inicializa una máscara de ceros del mismo tamaño que la imagen en HSV.
+   - Para cada píxel relevante identificado, se obtiene un rectángulo centrado en ese píxel con un tamaño definido por el bloque (`block`).
+
+5. **Aplicación de la Máscara:**
+   - La máscara creada se multiplica por la imagen en formato HSV para restringir la imagen a las áreas de interés identificadas. Esto resulta en una imagen donde solo las regiones relevantes dentro de la franja epipolar son consideradas para la búsqueda de puntos correspondientes.
+
+La restricción atentiva permite focalizar la búsqueda de puntos homólogos, el siguiente [**vídeo**](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/EbWKKCYMmshCiKTqMbPkpqwBC7GZOA3f9wVln6ytMRGAvQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=bjtOf0) muestra los resultados.
 
 ## Matching
 Una vez calculadas las líneas epipolares, se procede al proceso de matching para encontrar los puntos homólogos en las imágenes estéreo. Esto implica buscar el punto más cercano a lo largo de la línea epipolar en la otra imagen.

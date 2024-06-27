@@ -180,7 +180,7 @@ Los pasos que se siguen para realizar la correspondencia son:
    - Se determina el máximo valor de coincidencia (`max_val`) y su ubicación (`max_loc`) dentro del resultado de `cv2.matchTemplate`.
    - Para obtener la ubicación final del punto de coincidencia respecto al píxel central de la región de búsqueda, se corrigen las coordenadas sumando el tamaño del bloque.
 
-Se puede ver el resultado del proceso de _matching_ en el siguiente [vídeo](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/Eb4h2q2KKHxPnoXbqGeRGgIBLB8clWvoUGgd9c7ku7r_wA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3qVTRy).
+Se puede ver el resultado del proceso de _matching_ en el siguiente [**vídeo**](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/Eb4h2q2KKHxPnoXbqGeRGgIBLB8clWvoUGgd9c7ku7r_wA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3qVTRy).
 
 ## Triangulación
 Finalmente, se lleva a cabo el proceso de triangulación para reconstruir la forma tridimensional del entorno a partir de los puntos estimados en las imágenes estéreo.
@@ -205,7 +205,7 @@ Para determinar el valor del píxel, se obtiene el color de ese punto específic
 Y se transforman los puntos 3D obtenidos con la función API:
 - **HAL.project3DScene(point3d)**: Para transformar el espacio de puntos 3D después de la triangulación al visualizador de puntos 3D.
 
-El vídeo de la reconstrucción se puede encontrar [aquí](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/EcgrUt_Jqs5JgCfEUvks_DEBBaMqjiX6m1lrmxr7jkR1zA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=dQyxQm).
+El vídeo de la reconstrucción se puede encontrar [**aquí**](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/EcgrUt_Jqs5JgCfEUvks_DEBBaMqjiX6m1lrmxr7jkR1zA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=dQyxQm).
 
 ## Pruebas
 - Se trató de calcular la epipolar usando el rayo de proyección en vez de dos puntos.

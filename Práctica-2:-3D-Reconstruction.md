@@ -165,7 +165,22 @@ Los pasos que se siguen para realizar la correspondencia son:
 ![](https://github.com/0xEileen/Vision_Robotica/blob/main/3Dreconstruction/matching.jpg)
 
 ## Matching V2 (extraordinaria)
+1. **Extracción de la Región de Búsqueda o _template_:**
+   - Se define una región de búsqueda alrededor del píxel de interés. Esta región se delimita por un tamaño de bloque (`block`) especificado.
+   - Se extrae esta región de la imagen en formato HSV donde se realizará la búsqueda de la mejor coincidencia.
 
+2. **Normalización de los Canales HS:**
+   - Se divide el canal H (tono) por 180 y el canal S (saturación) por 255 para normalizar los valores a un rango entre 0 y 1.
+
+3. **Aplicación de `cv2.matchTemplate`:**
+   - Se utiliza `cv2.matchTemplate` de la librería _OpenCV_ con el método `cv2.TM_CCOEFF_NORMED`, que calcula la correlación cruzada normalizada entre la plantilla (la región normalizada de `img_HSV`) y la franja epipolar con la restricción atentiva (también normalizada y en HS).
+   - Este método compara la similitud estructural entre las dos imágenes evaluando cómo se correlacionan sus intensidades de píxeles.
+
+4. **Selección del Mejor Punto de Coincidencia:**
+   - Se determina el máximo valor de coincidencia (`max_val`) y su ubicación (`max_loc`) dentro del resultado de `cv2.matchTemplate`.
+   - Para obtener la ubicación final del punto de coincidencia respecto al píxel central de la región de búsqueda, se corrigen las coordenadas sumando el tamaño del bloque.
+
+Se puede ver el resultado del proceso de _matching_ en el siguiente [vídeo](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/Eb4h2q2KKHxPnoXbqGeRGgIBLB8clWvoUGgd9c7ku7r_wA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3qVTRy).
 
 ## Triangulación
 Finalmente, se lleva a cabo el proceso de triangulación para reconstruir la forma tridimensional del entorno a partir de los puntos estimados en las imágenes estéreo.

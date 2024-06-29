@@ -5,7 +5,7 @@
 - [Detección de AprilTags](#AprilTags)
 - [Detección de ArUco](#Aruco)
 - [Problema PnP](#Problema-PnP)
-- [Visualización de resultados](#Visualización)
+- [Visualización de resultados](#VR)
 - [Ejecución](#Ejecución)
 - [Resultado](#Resultado)
 
@@ -123,7 +123,7 @@ A partir de los vectores de rotación (`rvec`) y traslación (`tvec`) se obtiene
 C = - R.T @ t
 ```
 
-## Visualización de resultados <a name="Visualización"></a>
+## Visualización de resultados V2 (extraordinaria) <a name="VR"></a>
 Para visualizar los resultados, se crea una representación 3D que muestra la posición de la cámara en relación con un sistema de referencia, así como la trayectoria seguida por la cámara.
 
 Primero, se dibuja una pirámide amarilla desde el centro de la cámara, representando su posición en el espacio. Esto se hace mediante una función que genera los puntos de un cuadrado alrededor del centro de la cámara y luego dibuja líneas entre estos puntos para formar la pirámide.
@@ -141,7 +141,7 @@ Y para las balizas ArUco.
 
 ![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/ArucoPiramide.png)
 
-## Ejecución
+## Ejecución V2 (extraordinaria) <a name="Ejecución"></a>
 La comunicación con la cámara del móvil se ha hecho a través de una aplicación llamada _Droidcam_. 
 Esta proporciona una url (dirección ip + puerto) que se ha de pasar al programa.
 También se ha de decir si se trata de una baliza ArUco ('aruco') o AprilTag ('apriltag').
@@ -157,6 +157,6 @@ La tecla 'c' (capture) se usa para tomar fotos.
 - Una vez obtenidos los parámetros de calibrado, ya se pueden mostrar las balizas al algoritmo para su reconocimiento.
 - Se mostrará por pantalla un gráfico 3D con la posición de la cámara en todo momento.
 
-## Resultado
+## Resultado V2 (extraordinaria) <a name="Resultado"></a>
 - El vídeo correspondiente a el resultado de la detección de balizas AprilTag se encuentra en el siguiente enlace: [vídeo 1](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/ESpOdMBUBsFBt7Kbe50baZABVbC6B-vFj7hGrv7BEPtfgw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=cjrBlR), [vídeo 2](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/EQt5qDidxY5Jlkmud7fX968BT4PtWiahxoQj5d-JSyok1Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=kLeMdt).
 - El vídeo correspondiente a el resultado de la detección de balizas ArUco se encuentra en el siguiente [enlace](https://urjc-my.sharepoint.com/:v:/g/personal/irene_garciar_urjc_es/EcGLelj4ehNItZj58EUNSpsBx7LaO1vnqOvlBT8spHJr8g?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qP7Q6w).

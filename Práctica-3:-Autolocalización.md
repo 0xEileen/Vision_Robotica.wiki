@@ -6,7 +6,7 @@
 - [Detección de ArUco](#Aruco)
 - [Problema PnP](#Problema-PnP)
 - [Visualización de resultados](#VR)
-- [Ejecución](#Ejecución)
+- [Ejecución](#Ejec)
 - [Resultado](#Resultado)
 
 ---
@@ -141,7 +141,7 @@ Y para las balizas ArUco.
 
 ![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/ArucoPiramide.png)
 
-## Ejecución V2 (extraordinaria) <a name="Ejecución"></a>
+## Ejecución V2 (extraordinaria) <a name="Ejec"></a>
 La comunicación con la cámara del móvil se ha hecho a través de una aplicación llamada _Droidcam_. 
 Esta proporciona una url (dirección ip + puerto) que se ha de pasar al programa.
 También se ha de decir si se trata de una baliza ArUco ('aruco') o AprilTag ('apriltag').

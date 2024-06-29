@@ -72,7 +72,7 @@ Finalmente, la función `detectAruco()` devuelve el frame con las etiquetas dete
 
 ![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/Aruco.png)
 
-## Problema PnP V2 (extraordinaria)
+## Problema PnP V2 (extraordinaria) <a name="Problema-PnP"></a>
 El problema PnP (Perspective-n-Point or Pose from N Points) se resuelve utilizando la función `cv2.solvePnP`. Esta función calcula la pose tridimensional de un objeto a partir de un conjunto de puntos 2D en una imagen y sus correspondientes puntos 3D en el mundo real. 
 
 Primero, se definen los puntos 3D del objeto en el mundo real. 

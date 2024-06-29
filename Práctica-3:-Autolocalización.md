@@ -72,10 +72,31 @@ Finalmente, la función `detectAruco()` devuelve el frame con las etiquetas dete
 
 ![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/Aruco.png)
 
-## Problema PnP
+## Problema PnP V2 (extraordinaria)
 El problema PnP (Perspective-n-Point or Pose from N Points) se resuelve utilizando la función `cv2.solvePnP`. Esta función calcula la pose tridimensional de un objeto a partir de un conjunto de puntos 2D en una imagen y sus correspondientes puntos 3D en el mundo real. 
 
-Primero, se definen los puntos 3D del objeto en el mundo real y se extraen los puntos 2D correspondientes de la imagen capturada por la cámara. Estos puntos se pasan como entrada a la función `cv2.solvePnP`, junto con la matriz de la cámara, los coeficientes de distorsión y otros parámetros opcionales. La flag `cv2.SOLVEPNP_IPPE` se utiliza para especificar el método de Estimación Iterativa de Posición de Puntos (IPPE) como estrategia para resolver el PnP.
+Primero, se definen los puntos 3D del objeto en el mundo real. 
+- Puede hacerse tomando la esquina superior izquierda como punto de referencia:
+```python
+[[0, 0, 0],      # Esquina superior izquierda
+[0, size, 0],    # Esquina superior derecha
+[size, size, 0], # Esquina inferior derecha
+[size, 0, 0]]    # Esquina inferior izquierda
+```
+- O tomando en centro como punto de referencia:
+```python
+[(-size/2, size/2, 0),  # Esquina superior izquierda
+(size/2, size/2, 0),    # Esquina superior derecha
+(size/2, -size/2, 0),   # Esquina inferior derecha
+(-size/2, -size/2, 0),] # Esquina inferior izquierda
+```
+La variable `size` hace referencia al tamaño de la baliza en milímetros.
+
+Luego, se extraen los puntos 2D correspondientes de la imagen capturada por la cámara. 
+- La función de detección de arUco devuelve las esquinas en sentido horario, empezando por la esquina superior izquierda. 
+- La función de detección de AprilTag devuelve las esquinas en sentido antihorario, empezando por la esquina inferior izquierda.
+
+Estos puntos se pasan como entrada a la función `cv2.solvePnP`, junto con la matriz de la cámara, los coeficientes de distorsión y otros parámetros opcionales. La flag `cv2.SOLVEPNP_IPPE` se utiliza para especificar el método de Estimación Iterativa de Posición de Puntos (IPPE) como estrategia para resolver el PnP.
 
 La función `cv2.solvePnP` utiliza un algoritmo iterativo para calcular la orientación y la posición del objeto en el espacio tridimensional. Devuelve un valor booleano que indica si se pudo encontrar la solución y, de ser así, los vectores de rotación (`rvec`) y traslación (`tvec`) que describen la orientación y la posición del objeto en relación con la cámara, respectivamente.
 Para mejorar la precisión de la solución, estos resultados se refinan utilizando el método de Levenberg-Marquardt a través de la función `cv2.solvePnPRefineLM`, utilizando los vectores de rotación y traslación calculados anteriormente como estimaciones iniciales.
@@ -84,20 +105,18 @@ Estos vectores de rotación y traslación se pueden utilizar posteriormente para
 
 Para las balizas Apriltag.
 
-![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/AprilEjes.png)
+![Apriltag Ejes 2](https://github.com/0xEileen/Vision_Robotica/assets/91894754/b48fb19d-4ac8-4167-a522-ac64dd59970c)
 
 Y para las balizas ArUco.
 
 ![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/ArucoEjes.png)
 
 
-Un detalle importante a notar es que, al dibujar los ejes en las balizas, se ha elegido el centro como punto de referencia para las balizas AprilTag, mientras que para las balizas ArUco se ha seleccionado la esquina superior izquierda como punto de referencia. De esta forma, se pueden apreciar ambos escenarios.
-
+Un detalle a notar es que, al dibujar los ejes en las balizas, se ha elegido la esquina superior izquierda como punto de referencia para las balizas AprilTag y ArUco.
 
 Otro detalle que salta a la vista es que, cuando la función solvePnP resuelve el problema PnP, genera dos posibles soluciones simétricas: una con el eje Z apuntando hacia arriba (indicando que la cámara está por encima del objeto) y otra con el eje Z hacia abajo (indicando que la cámara está debajo del objeto). La función no puede determinar automáticamente cuál de estas soluciones es la correcta, ya que ambas son igualmente válidas. 
 
-En el caso de las balizas ArUco, como se ve en la imagen, ha devuelto la solución correcta con el eje Z hacia arriba. Sin embargo, para las balizas AprilTag, la solución devuelta tiene el eje Z hacia abajo. Esto significa que cuando se muestre la posición de la cámara, con balizas AprilTag, va a  estar por debajo de los ejes, lo cual puede resultar confuso.
-
+En este caso, para ambas balizas, ha devuelto la solución correcta con el eje Z hacia arriba.
 
 A partir de los vectores de rotación (`rvec`) y traslación (`tvec`) se obtiene el centro óptico de la cámara en el escenario:
 ```
@@ -115,7 +134,8 @@ Para representar la trayectoria de la cámara, se crea una estela azul que une l
 
 Para las balizas Apriltag.
 
-![](https://github.com/0xEileen/Vision_Robotica/blob/main/Autolocalisation/AprilPiramide.png)
+![AprilPiramide4](https://github.com/0xEileen/Vision_Robotica/assets/91894754/4f2a53e4-b6fb-4639-9cda-e2bee5100988)
+
 
 Y para las balizas ArUco.
 
@@ -123,9 +143,11 @@ Y para las balizas ArUco.
 
 ## Ejecución
 La comunicación con la cámara del móvil se ha hecho a través de una aplicación llamada _Droidcam_. 
-Esta proporciona una url (dirección ip + puerto) que se ha de pasar al programa siguiendo el comando:
+Esta proporciona una url (dirección ip + puerto) que se ha de pasar al programa.
+También se ha de decir si se trata de una baliza ArUco ('aruco') o AprilTag ('apriltag').
+Esta información se pasa siguiendo el comando:
 ```
-python path/to/autolocalizacion.py --url <http://IP:port/video>
+python path/to/autolocalizacion.py --url <http://IP:port/video> --mode <'marker_name'>
 ```
 Para salir del programa usamos las teclas Esc o 'q'.
 
